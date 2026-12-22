@@ -1,4 +1,4 @@
-<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#ff86ad"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>eBunny</title>
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#fa649e"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>eBunny</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#421939;display:grid;place-items:center;height:100dvh;overflow:hidden;color:#572043;font:bold 16px monospace}
@@ -43,6 +43,13 @@ nav .primary{min-height:9cqh}
  nav{bottom:max(2%,env(safe-area-inset-bottom));gap:1cqh}
  nav button,nav .primary{min-height:0}
 }
+
+@media (orientation:portrait) and (max-width:600px){
+ html{background:#ce548e linear-gradient(to bottom,#fa649e 0 30%,#ce548e 85%) fixed}
+}
+.box.results button{min-height:9.92cqh}
+.box.results .primary{min-height:12.16cqh}
+.box.results{gap:clamp(5px,2cqh,18px);padding-block:clamp(8px,4cqh,32px)}
 </style>
 <main><canvas width="216" height="432"></canvas><div id="ui"></div></main>
 <script>
@@ -75,7 +82,7 @@ if(timer){timer.textContent=remaining.toFixed(1)+' с';timer.style.color=remaini
 }
 const coins=()=>'<span>'+carrot+''+D.coins+'</span>',btn=(label,action,cls='')=>'<button class="'+cls+'" onclick="beep();'+action+'">'+label+'</button>',back=()=>btn('← МЕНЮ','home()')
 function home(){mode='home';parts=[];ui.innerHTML='<header><div class="pill">★ '+D.best+'</div><div class="pill">'+coins()+'</div></header><nav>'+btn('▶ ГРАТИ','start()','primary')+btn('МАГАЗИН','shop()')+btn('НАЛАШТУВАННЯ','settings()')+btn('РЕКОРДИ','records()')+'</nav>'}
-function box(title,html){ui.innerHTML='<section class="box"><h2>'+title+'</h2>'+html+'</section>'}
+function box(title,html){ui.innerHTML='<section class="box'+(mode==='end'?' results':'')+'"><h2>'+title+'</h2>'+html+'</section>'}
 function shop(){mode='shop';box('СЛІД СТРИБКА','<div>'+coins()+'</div>'+names.map((n,i)=>'<div class="row">'+['✿','★','♥','🌈'][i]+' '+n+btn(D.trail===i?'✓':D.owned.includes(i)?'Обрати':carrot+prices[i],'buy('+i+')')+'</div>').join('')+'<p id="note">Морква на кожній 10-й платформі</p>'+back())}
 function buy(i){if(!D.owned.includes(i)){if(D.coins<prices[i]){document.querySelector('#note').textContent='Бракує моркви — ще '+(prices[i]-D.coins);return}D.coins-=prices[i];D.owned.push(i)}D.trail=i;D.fx=true;save();shop()}
 function settings(){mode='settings';box('НАЛАШТУВАННЯ',['Звук','Ефекти','Вібрація'].map((n,i)=>{let k=['sound','fx','haptic'][i];return '<div class="row">'+n+btn(D[k]?'УВІМК.':'ВИМК.','D.'+k+'=!D.'+k+';save();settings()')+'</div>'}).join('')+back())}
