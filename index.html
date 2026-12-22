@@ -57,6 +57,11 @@ nav .primary{min-height:9cqh}
 .skin-preview{position:static;display:block;width:100%;height:min(25cqh,42cqw);object-fit:contain;image-rendering:pixelated}
 .skin-shop .box{gap:1.55cqh;padding-block:2.5cqh}
 .skin-picker button{padding:0}
+
+.credit{position:absolute;bottom:max(1.1%,env(safe-area-inset-bottom));width:100%;text-align:center;color:#fff5e4;font-size:clamp(9px,2.8cqw,13px);line-height:1;text-shadow:1px 1px #76234a}
+@container (min-aspect-ratio:11/20){
+ nav{bottom:max(4.6%,calc(env(safe-area-inset-bottom) + 15px))}
+}
 </style>
 <main><canvas width="216" height="432"></canvas><div id="ui"></div></main>
 <script>
@@ -88,7 +93,7 @@ let timer=document.querySelector('#timer')
 if(timer){timer.textContent=remaining.toFixed(1)+' с';timer.style.color=remaining<.6?'#c30d41':'#76234a'}
 }
 const coins=()=>'<span>'+carrot+''+D.coins+'</span>',btn=(label,action,cls='')=>'<button class="'+cls+'" onclick="beep();'+action+'">'+label+'</button>',back=()=>btn('← МЕНЮ','home()')
-function home(){ui.classList.remove('skin-shop');mode='home';parts=[];ui.innerHTML='<header><div class="pill">★ '+D.best+'</div><div class="pill">'+coins()+'</div></header><nav>'+btn('▶ ГРАТИ','start()','primary')+btn('МАГАЗИН','shop()')+btn('НАЛАШТУВАННЯ','settings()')+btn('РЕКОРДИ','records()')+'</nav>'}
+function home(){ui.classList.remove('skin-shop');mode='home';parts=[];ui.innerHTML='<header><div class="pill">★ '+D.best+'</div><div class="pill">'+coins()+'</div></header><nav>'+btn('▶ ГРАТИ','start()','primary')+btn('МАГАЗИН','shop()')+btn('НАЛАШТУВАННЯ','settings()')+btn('РЕКОРДИ','records()')+'</nav><div class="credit">made by Vynnytskyy</div>'}
 function box(title,html){ui.innerHTML='<section class="box'+(mode==='end'?' results':'')+'"><h2>'+title+'</h2>'+html+'</section>'}
 const skinNames=['Класичний','Вушанка','Чорне худі','Рожевий телефон','Пуховик','Чорна футболка']
 const skinPrices=[0,1,2,3,5,4]
