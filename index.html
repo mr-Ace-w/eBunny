@@ -36,6 +36,13 @@ strong{font-size:8cqw;color:white;text-shadow:2px 3px #76234a}
  header{top:2.2%}
  .pill{padding-block:.8cqh}
 }
+
+nav button{min-height:7.4cqh}
+nav .primary{min-height:9cqh}
+@container (min-aspect-ratio: 11/20){
+ nav{bottom:max(2%,env(safe-area-inset-bottom));gap:1cqh}
+ nav button,nav .primary{min-height:0}
+}
 </style>
 <main><canvas width="216" height="432"></canvas><div id="ui"></div></main>
 <script>
